@@ -16,6 +16,16 @@ const characteristicNames = {
 const catalogElement = document.querySelector("#catalog");
 const countElement = document.querySelector("#piece-count");
 const messageElement = document.querySelector("#load-message");
+const categoryFiltersElement = document.querySelector("#category-filters");
+const outfitLayersElement = document.querySelector("#outfit-layers");
+const outfitItemsElement = document.querySelector("#outfit-items");
+const outfitEmptyElement = document.querySelector("#outfit-empty");
+const outfitCountElement = document.querySelector("#outfit-item-count");
+const clearOutfitButton = document.querySelector("#clear-outfit");
+
+let selectedCategory = "all";
+let catalogPieces = [];
+const selectedPieces = new Map();
 
 function setPieceRotation(image, rotationDegrees) {
   if (typeof rotationDegrees !== "number" || !Number.isFinite(rotationDegrees) || Math.abs(rotationDegrees) > 360) {
@@ -85,9 +95,110 @@ function createPieceCard(piece) {
     info.append(tags);
   }
 
+  const isWorn = selectedPieces.get(piece.categoria)?.id === piece.id;
+  const wearButton = document.createElement("button");
+  wearButton.className = "wear-button";
+  wearButton.type = "button";
+  wearButton.setAttribute("aria-pressed", String(isWorn));
+  wearButton.textContent = isWorn ? "Tirar do look" : "Vestir";
+  wearButton.addEventListener("click", () => togglePiece(piece));
+  info.append(wearButton);
+
   card.append(imageWrap, info);
   return card;
 }
+
+function togglePiece(piece) {
+  if (selectedPieces.get(piece.categoria)?.id === piece.id) {
+    selectedPieces.delete(piece.categoria);
+  } else {
+    selectedPieces.set(piece.categoria, piece);
+  }
+
+  renderCatalog();
+  renderOutfit();
+}
+
+function createOutfitLayer(piece) {
+  const image = document.createElement("img");
+  image.className = `outfit-layer outfit-layer--${piece.categoria}`;
+  const imagePath = piece.imagem_filtrada ?? piece.imagem_original ?? piece.imagem;
+  image.src = `/${imagePath}`;
+  if (piece.imagem_original && imagePath !== piece.imagem_original) {
+    image.addEventListener("error", () => {
+      image.src = `/${piece.imagem_original}`;
+    }, { once: true });
+  }
+  image.alt = "";
+  image.setAttribute("aria-hidden", "true");
+  image.decoding = "async";
+
+  const extraRotation = piece.categoria === "shoes" ? 90 : 0;
+  const requestedRotation = (piece.rotacao_graus ?? 0) + extraRotation;
+  const normalizedRotation = ((requestedRotation + 180) % 360 + 360) % 360 - 180;
+  setPieceRotation(image, normalizedRotation);
+  return image;
+}
+
+function renderOutfit() {
+  const pieces = [...selectedPieces.values()];
+  outfitLayersElement.replaceChildren(...pieces.map(createOutfitLayer));
+  outfitItemsElement.replaceChildren(...pieces.map((piece) => {
+    const item = document.createElement("li");
+    item.className = "outfit-item";
+
+    const name = document.createElement("span");
+    name.textContent = piece.nome;
+
+    const removeButton = document.createElement("button");
+    removeButton.className = "remove-outfit-item";
+    removeButton.type = "button";
+    removeButton.textContent = "Tirar";
+    removeButton.setAttribute("aria-label", `Tirar ${piece.nome} do look`);
+    removeButton.addEventListener("click", () => togglePiece(piece));
+
+    item.append(name, removeButton);
+    return item;
+  }));
+  outfitEmptyElement.hidden = pieces.length > 0;
+  outfitCountElement.textContent = `${pieces.length} ${pieces.length === 1 ? "peça" : "peças"}`;
+  clearOutfitButton.disabled = pieces.length === 0;
+}
+
+clearOutfitButton.addEventListener("click", () => {
+  selectedPieces.clear();
+  renderCatalog();
+  renderOutfit();
+});
+
+function renderCatalog() {
+  const visiblePieces = selectedCategory === "all"
+    ? catalogPieces
+    : catalogPieces.filter((piece) => piece.categoria === selectedCategory);
+  const cards = visiblePieces.map(createPieceCard);
+
+  if (catalogPieces.length > 0 && visiblePieces.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "empty-category";
+    emptyMessage.textContent = "Ainda não há peças nesta categoria.";
+    cards.push(emptyMessage);
+  }
+
+  catalogElement.replaceChildren(...cards);
+}
+
+categoryFiltersElement.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-category]");
+  if (!button) {
+    return;
+  }
+
+  selectedCategory = button.dataset.category;
+  for (const filter of categoryFiltersElement.querySelectorAll("button[data-category]")) {
+    filter.setAttribute("aria-pressed", String(filter === button));
+  }
+  renderCatalog();
+});
 
 let lastCatalogContent = null;
 let lastCatalogCount = 0;
@@ -119,7 +230,17 @@ async function loadCatalog() {
       throw new Error("O catálogo precisa ser uma lista de peças.");
     }
 
-    catalogElement.replaceChildren(...pieces.map(createPieceCard));
+    catalogPieces = pieces;
+    for (const [category, selectedPiece] of selectedPieces) {
+      const currentPiece = pieces.find((piece) => piece.id === selectedPiece.id);
+      if (currentPiece) {
+        selectedPieces.set(category, currentPiece);
+      } else {
+        selectedPieces.delete(category);
+      }
+    }
+    renderCatalog();
+    renderOutfit();
     countElement.textContent = `${pieces.length} ${pieces.length === 1 ? "peça" : "peças"}`;
     messageElement.textContent = pieces.length === 0 ? "Seu catálogo ainda está vazio." : "";
     messageElement.classList.remove("is-error");

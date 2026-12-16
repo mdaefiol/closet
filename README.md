@@ -43,6 +43,10 @@ Na pasta do projeto, inicie o servidor local com:
 
 Abra `http://127.0.0.1:8000` no navegador. O servidor usa a biblioteca padrão do Python e, por padrão, aceita conexões apenas do próprio computador. Para encerrá-lo, pressione `Ctrl+C` no terminal.
 
+## Montar um look
+
+Na página, use o botão **Vestir** em uma peça para colocá-la no provador 2D. É possível selecionar uma peça por categoria; ao vestir outra da mesma categoria, ela substitui a anterior. Use **Tirar** ou **Limpar look** para remover peças. O look é temporário e não é salvo ao atualizar a página. A montagem é apenas visual e não representa o caimento real das roupas.
+
 Para rodar os testes:
 
 ```powershell
