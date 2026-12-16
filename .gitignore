@@ -1,0 +1,5 @@
+*.jpg
+/images/
+/.venv/
+__pycache__/
+*.py[cod]

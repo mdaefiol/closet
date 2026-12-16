@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ee">
+    <title>Meu armário</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="Meu armário, início">
+        <span class="wordmark-icon" aria-hidden="true">M</span>
+        <span>MEU ARMÁRIO</span>
+      </a>
+      <span class="topbar-note">CATÁLOGO PESSOAL</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-row">
+          <div>
+            <h1 id="page-title">Meu armário<span>.</span></h1>
+            <p class="intro-copy">Minhas peças organizadas em um lugar.</p>
+          </div>
+          <p class="piece-count" id="piece-count" aria-live="polite">Carregando peças…</p>
+        </div>
+      </section>
+
+      <section class="wardrobe" aria-label="Peças do armário">
+        <div class="section-heading">
+          <h2>Peças</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+        <p class="load-message" id="load-message" role="status">Carregando seu catálogo…</p>
+        <div class="catalog-grid" id="catalog" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Isso ainda vai ser mágico</span>
+      <span>Adicionar mais peças sempre que necessário</span>
+    </footer>
+  </body>
+</html>
