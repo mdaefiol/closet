@@ -1,5 +1,7 @@
 import argparse
+import ipaddress
 import re
+import socket
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -15,6 +17,30 @@ PUBLIC_FILES = {
 }
 ALLOWED_IMAGE_CATEGORIES = {"bottoms", "tops", "shoes", "purses"}
 IMAGE_FILENAME = re.compile(r"[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp)", re.IGNORECASE)
+ASSET_FILENAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*\.(?:png|svg|jpg|jpeg|webp)", re.IGNORECASE)
+
+
+def resolve_asset(request_path):
+    """Map a safe /assets/<file> request to a frontend asset, or return None."""
+    parts = request_path.strip("/").split("/")
+    if len(parts) != 2 or parts[0] != "assets" or not ASSET_FILENAME.fullmatch(parts[1]):
+        return None
+    asset_path = PROJECT_ROOT / "frontend" / "assets" / parts[1]
+    return f"/frontend/assets/{parts[1]}" if asset_path.is_file() else None
+
+
+def local_addresses():
+    """Private IPv4 addresses of this machine, for opening the site on the iPad."""
+    addresses = set()
+    try:
+        for family, _, _, _, sockaddr in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            ip = sockaddr[0]
+            parsed = ipaddress.ip_address(ip)
+            if not parsed.is_loopback and (parsed.is_private or parsed.is_link_local):
+                addresses.add(ip)
+    except OSError:
+        pass
+    return sorted(addresses)
 
 
 class ClosetHandler(SimpleHTTPRequestHandler):
@@ -22,7 +48,7 @@ class ClosetHandler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(PROJECT_ROOT), **kwargs)
 
     def end_headers(self):
-        if self.path == PUBLIC_FILES["/catalogo.json"]:
+        if self.path.startswith(("/frontend/", "/data/")):
             self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
@@ -31,6 +57,11 @@ class ClosetHandler(SimpleHTTPRequestHandler):
 
         if request_path in PUBLIC_FILES:
             self.path = PUBLIC_FILES[request_path]
+            return super().do_GET()
+
+        asset_path = resolve_asset(request_path)
+        if asset_path:
+            self.path = asset_path
             return super().do_GET()
 
         parts = request_path.strip("/").split("/")
@@ -62,10 +93,26 @@ def main():
     parser = argparse.ArgumentParser(description="Servidor local do armário virtual")
     parser.add_argument("--host", default="127.0.0.1", help="Endereço de rede (padrão: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8000, help="Porta HTTP (padrão: 8000)")
+    parser.add_argument(
+        "--wifi",
+        action="store_true",
+        help="Escuta na rede local para abrir no iPad/celular pelo Wi-Fi de casa",
+    )
     args = parser.parse_args()
 
-    with ThreadingHTTPServer((args.host, args.port), ClosetHandler) as server:
-        print(f"Armário disponível em http://{args.host}:{args.port}")
+    host = "0.0.0.0" if args.wifi else args.host
+
+    with ThreadingHTTPServer((host, args.port), ClosetHandler) as server:
+        display_host = "127.0.0.1" if host in {"0.0.0.0", ""} else host
+        print(f"Armário disponível em http://{display_host}:{args.port}")
+        if host in {"0.0.0.0", ""}:
+            addresses = local_addresses()
+            if addresses:
+                print("No iPad/celular (mesmo Wi-Fi), use:")
+                for address in addresses:
+                    print(f"  http://{address}:{args.port}")
+            else:
+                print("Para o iPad, descubra o IP do PC com ipconfig e use http://IP_DO_PC:8000")
         print("Pressione Ctrl+C para encerrar.")
         try:
             server.serve_forever()

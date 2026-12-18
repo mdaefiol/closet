@@ -10,7 +10,10 @@
     },
     "imagem_original": "images/bottoms/1a1542f4-83e8-43e1-9217-68ffa0036727.jpg",
     "imagem_filtrada": "images/filtered/bottoms/1a1542f4-83e8-43e1-9217-68ffa0036727.png",
-    "rotacao_graus": 0
+    "rotacao_graus": 0,
+    "escala_roupa": 0.75,
+    "posicao_x": 0,
+    "posicao_y": -2
   },
   {
     "id": "roupa-002",
@@ -23,7 +26,10 @@
     },
     "imagem_original": "images/tops/dbd5084b-30f4-4cd4-b257-36b637179aef.jpg",
     "imagem_filtrada": "images/filtered/tops/dbd5084b-30f4-4cd4-b257-36b637179aef.png",
-    "rotacao_graus": -5
+    "rotacao_graus": -5,
+    "escala_roupa": 0.89,
+    "posicao_x": -1,
+    "posicao_y": 1
   },
   {
     "id": "roupa-003",
@@ -36,7 +42,10 @@
     },
     "imagem_original": "images/shoes/a8ac2ca3-f3c4-425f-9394-7983a7927e24.jpg",
     "imagem_filtrada": "images/filtered/shoes/a8ac2ca3-f3c4-425f-9394-7983a7927e24.png",
-    "rotacao_graus": 0
+    "rotacao_graus": 85,
+    "escala_roupa": 1.2,
+    "posicao_x": -40,
+    "posicao_y": 0
   },
   {
     "id": "roupa-004",
@@ -50,7 +59,10 @@
     },
     "imagem_original": "images/purses/d227c316-6624-4acb-bbbc-e695fa69b9df.jpg",
     "imagem_filtrada": "images/filtered/purses/d227c316-6624-4acb-bbbc-e695fa69b9df.png",
-    "rotacao_graus": 0
+    "rotacao_graus": 0,
+    "escala_roupa": 0.8,
+    "posicao_x": 5,
+    "posicao_y": 10
   },
   {
     "id": "roupa-005",
@@ -64,6 +76,9 @@
     },
     "imagem_original": "images/purses/e820add3-a50f-40e2-9c09-fa82ca6b83d5.jpg",
     "imagem_filtrada": "images/filtered/purses/e820add3-a50f-40e2-9c09-fa82ca6b83d5.png",
-    "rotacao_graus": 0
+    "rotacao_graus": 0,
+    "escala_roupa": 0.7,
+    "posicao_x": 0,
+    "posicao_y": 0
   }
 ]

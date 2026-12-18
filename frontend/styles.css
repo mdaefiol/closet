@@ -147,7 +147,7 @@ h1 span {
 
 .outfit-stage {
   display: grid;
-  min-height: 460px;
+  min-height: 750px;
   place-items: center;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -159,7 +159,7 @@ h1 span {
 
 .mannequin {
   position: relative;
-  width: min(100%, 360px);
+  width: min(100%, 520px);
   aspect-ratio: 360 / 500;
 }
 
@@ -172,7 +172,7 @@ h1 span {
 }
 
 .mannequin-body {
-  overflow: visible;
+  object-fit: contain;
 }
 
 .outfit-layers {
@@ -189,8 +189,8 @@ h1 span {
 }
 
 .outfit-layer--tops {
-  top: 16%;
-  left: 50%;
+  top: calc(16% + var(--piece-y, 0%));
+  left: calc(50% + var(--piece-x, 0%));
   width: 77%;
   height: 40%;
   transform: translateX(-50%) rotate(var(--piece-rotation, 0deg)) scale(var(--piece-fit-scale, 1));
@@ -198,8 +198,8 @@ h1 span {
 }
 
 .outfit-layer--bottoms {
-  top: 41%;
-  left: 50%;
+  top: calc(41% + var(--piece-y, 0%));
+  left: calc(50% + var(--piece-x, 0%));
   width: 92%;
   height: 42%;
   transform: translateX(-50%) rotate(var(--piece-rotation, 0deg)) scale(var(--piece-fit-scale, 1));
@@ -207,8 +207,8 @@ h1 span {
 }
 
 .outfit-layer--shoes {
-  bottom: 1%;
-  left: 50%;
+  top: calc(74% + var(--piece-y, 0%));
+  left: calc(50% + var(--piece-x, 0%));
   width: 42%;
   height: 25%;
   transform: translateX(-50%) rotate(var(--piece-rotation, 90deg)) scale(var(--piece-fit-scale, 1));
@@ -216,8 +216,8 @@ h1 span {
 }
 
 .outfit-layer--purses {
-  top: 31%;
-  left: 67%;
+  top: calc(31% + var(--piece-y, 0%));
+  left: calc(67% + var(--piece-x, 0%));
   width: 48%;
   height: 48%;
   transform: translateX(-50%) rotate(var(--piece-rotation, 0deg)) scale(var(--piece-fit-scale, 1));

@@ -22,20 +22,46 @@ const outfitItemsElement = document.querySelector("#outfit-items");
 const outfitEmptyElement = document.querySelector("#outfit-empty");
 const outfitCountElement = document.querySelector("#outfit-item-count");
 const clearOutfitButton = document.querySelector("#clear-outfit");
+const mannequinElement = document.querySelector("#mannequin-body");
 
 let selectedCategory = "all";
 let catalogPieces = [];
 const selectedPieces = new Map();
 
-function setPieceRotation(image, rotationDegrees) {
+function setPieceTransform(image, rotationDegrees, scale = 1, offsetX = 0, offsetY = 0) {
   if (typeof rotationDegrees !== "number" || !Number.isFinite(rotationDegrees) || Math.abs(rotationDegrees) > 360) {
     throw new Error("A rotação de cada peça precisa ser um número entre -360 e 360.");
   }
+  if (typeof scale !== "number" || !Number.isFinite(scale) || scale < 0.1 || scale > 3) {
+    throw new Error("A escala da roupa precisa ser um número entre 0,1 e 3.");
+  }
+  for (const [name, value] of [["horizontal", offsetX], ["vertical", offsetY]]) {
+    if (typeof value !== "number" || !Number.isFinite(value) || Math.abs(value) > 100) {
+      throw new Error(`O deslocamento ${name} precisa ser um número entre -100 e 100.`);
+    }
+  }
 
   const radians = (rotationDegrees * Math.PI) / 180;
-  const fitScale = 1 / (Math.abs(Math.cos(radians)) + Math.abs(Math.sin(radians)));
+  const fitScale = scale / (Math.abs(Math.cos(radians)) + Math.abs(Math.sin(radians)));
   image.style.setProperty("--piece-rotation", `${rotationDegrees}deg`);
   image.style.setProperty("--piece-fit-scale", String(fitScale));
+  image.style.setProperty("--piece-x", `${offsetX}%`);
+  image.style.setProperty("--piece-y", `${offsetY}%`);
+}
+
+function loadCustomMannequin() {
+  const customMannequin = new Image();
+  customMannequin.addEventListener("load", () => {
+    if (!mannequinElement.src.endsWith("/assets/boneco.png")) {
+      mannequinElement.src = "/assets/boneco.png";
+    }
+  });
+  customMannequin.addEventListener("error", () => {
+    if (mannequinElement.src.endsWith("/assets/boneco.png")) {
+      mannequinElement.src = "/assets/boneco.svg";
+    }
+  });
+  customMannequin.src = "/assets/boneco.png";
 }
 
 function createPieceCard(piece) {
@@ -47,7 +73,7 @@ function createPieceCard(piece) {
 
   const image = document.createElement("img");
   image.className = "piece-image";
-  setPieceRotation(image, piece.rotacao_graus);
+  setPieceTransform(image, piece.rotacao_graus);
   const imagePath = piece.imagem_filtrada ?? piece.imagem_original ?? piece.imagem;
   image.src = `/${imagePath}`;
   if (piece.imagem_original && imagePath !== piece.imagem_original) {
@@ -136,7 +162,7 @@ function createOutfitLayer(piece) {
   const extraRotation = piece.categoria === "shoes" ? 90 : 0;
   const requestedRotation = (piece.rotacao_graus ?? 0) + extraRotation;
   const normalizedRotation = ((requestedRotation + 180) % 360 + 360) % 360 - 180;
-  setPieceRotation(image, normalizedRotation);
+  setPieceTransform(image, normalizedRotation, piece.escala_roupa, piece.posicao_x, piece.posicao_y);
   return image;
 }
 
@@ -264,6 +290,9 @@ async function loadCatalog() {
     catalogRequestPending = false;
   }
 }
+
+loadCustomMannequin();
+window.addEventListener("focus", loadCustomMannequin);
 
 loadCatalog();
 window.setInterval(loadCatalog, 1500);

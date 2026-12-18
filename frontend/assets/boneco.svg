@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" role="img" aria-label="Boneco de frente usado como base do look">
+  <defs>
+    <linearGradient id="pele" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2d6c0" />
+      <stop offset="0.55" stop-color="#dcb79c" />
+      <stop offset="1" stop-color="#bd9278" />
+    </linearGradient>
+    <linearGradient id="pele-sombra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a87c65" stop-opacity="0" />
+      <stop offset="1" stop-color="#8d6550" stop-opacity="0.5" />
+    </linearGradient>
+    <linearGradient id="cabelo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4d352b" />
+      <stop offset="0.5" stop-color="#2b1d18" />
+      <stop offset="1" stop-color="#634535" />
+    </linearGradient>
+    <linearGradient id="maio" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eeeae3" />
+      <stop offset="1" stop-color="#b8b2a7" />
+    </linearGradient>
+    <radialGradient id="bochecha">
+      <stop offset="0" stop-color="#d98f7c" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#d98f7c" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- cabelo atrás -->
+  <path d="M150 57c-3-31 12-47 30-47s33 16 30 47l5 45c1 9-5 13-11 8l-6-28h-36l-6 28c-6 5-12 1-11-8z" fill="url(#cabelo)" />
+
+  <!-- orelhas -->
+  <g fill="url(#pele)" stroke="#b28d76" stroke-width="1.2">
+    <ellipse cx="150" cy="61" rx="5.5" ry="9" />
+    <ellipse cx="210" cy="61" rx="5.5" ry="9" />
+  </g>
+
+  <!-- pescoço -->
+  <path d="M167 86h26v34c0 8-26 8-26 0z" fill="url(#pele)" />
+  <path d="M167 86h26v10c-8 6-18 6-26 0z" fill="url(#pele-sombra)" opacity="0.55" />
+
+  <!-- tronco -->
+  <path d="M136 124c8-7 26-11 44-11s36 4 44 11l-6 48c-2 18-6 32-10 45-3 11 6 24 13 36l-82 0c7-12 16-25 13-36-4-13-8-27-10-45z" fill="url(#pele)" stroke="#b28d76" stroke-width="1.2" />
+  <path d="M136 124c8-7 26-11 44-11v138l-41 0c7-12 16-25 13-36-4-13-8-27-10-45z" fill="url(#pele-sombra)" opacity="0.28" />
+
+  <!-- braços -->
+  <g fill="url(#pele)" stroke="#b28d76" stroke-width="1.2">
+    <path d="M137 125c-15 5-26 23-32 48l-16 74c-2 9 5 14 12 11l6-3 13-70c5-24 12-40 22-49z" />
+    <path d="M223 125c15 5 26 23 32 48l16 74c2 9-5 14-12 11l-6-3-13-70c-5-24-12-40-22-49z" />
+    <path d="M100 255c5-2 11 1 12 7l3 16c1 6-3 11-9 12s-11-3-12-9l-2-14c-1-5 2-10 8-12z" />
+    <path d="M260 255c-5-2-11 1-12 7l-3 16c-1 6 3 11 9 12s11-3 12-9l2-14c1-5-2-10-8-12z" />
+  </g>
+  <g stroke="#b28d76" stroke-width="1" stroke-linecap="round" opacity="0.75">
+    <path d="M98 276l-1 7M103 278l-1 7M108 277l-1 6" />
+    <path d="M262 276l1 7M257 278l1 7M252 277l1 6" />
+  </g>
+
+  <!-- pernas e pés -->
+  <g fill="url(#pele)" stroke="#b28d76" stroke-width="1.2">
+    <path d="M150 258c-4 46-8 102-10 162l-1 34h23c1-52 5-112 13-162l4-34z" />
+    <path d="M210 258c4 46 8 102 10 162l1 34h-23c-1-52-5-112-13-162l-4-34z" />
+    <path d="M139 450h23l7 18c2 7-2 11-11 11h-19c-9 0-13-5-11-12z" />
+    <path d="M198 450h23l11 17c2 7-2 12-11 12h-19c-9 0-13-4-11-11z" />
+  </g>
+  <g fill="none" stroke="#b28d76" stroke-width="1" stroke-linecap="round" opacity="0.6">
+    <path d="M145 341c4 3 8 3 12 0M203 341c4 3 8 3 12 0" />
+    <path d="M141 467h3M148 470h3M155 470h3M214 470h3M207 470h3M200 470h3" />
+  </g>
+
+  <!-- rosto -->
+  <ellipse cx="180" cy="57" rx="30" ry="38" fill="url(#pele)" stroke="#b28d76" stroke-width="1.2" />
+  <ellipse cx="164" cy="68" rx="10" ry="7" fill="url(#bochecha)" />
+  <ellipse cx="196" cy="68" rx="10" ry="7" fill="url(#bochecha)" />
+
+  <!-- sobrancelhas -->
+  <g fill="none" stroke="#4d352b" stroke-width="2.4" stroke-linecap="round">
+    <path d="M160 47c5-4 12-4 17-1" />
+    <path d="M183 46c5-3 12-3 17 1" />
+  </g>
+
+  <!-- olhos -->
+  <g>
+    <path d="M160 59c4-5 11-5 15 0-4 5-11 5-15 0z" fill="#fffdf9" />
+    <path d="M185 59c4-5 11-5 15 0-4 5-11 5-15 0z" fill="#fffdf9" />
+    <circle cx="168" cy="59" r="3" fill="#4a372e" />
+    <circle cx="192" cy="59" r="3" fill="#4a372e" />
+    <circle cx="169" cy="58" r="1" fill="#fffdf9" opacity="0.9" />
+    <circle cx="193" cy="58" r="1" fill="#fffdf9" opacity="0.9" />
+    <g fill="none" stroke="#4d352b" stroke-width="1.6" stroke-linecap="round">
+      <path d="M160 59c4-6 11-6 15 0" />
+      <path d="M185 59c4-6 11-6 15 0" />
+      <path d="M160 59l-2-2M200 59l2-2" />
+    </g>
+  </g>
+
+  <!-- nariz e boca -->
+  <path d="M180 62l-3 12c2 2 5 2 7 0" fill="none" stroke="#b28d76" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M172 81c5-3 11-3 16 0-5 4-11 4-16 0z" fill="#b96f68" />
+  <path d="M173 81c4 1 10 1 14 0" fill="none" stroke="#975a55" stroke-width="0.9" stroke-linecap="round" />
+
+  <!-- cabelo na frente -->
+  <path d="M150 57c0-25 13-39 30-39s30 14 30 39c-6-12-16-18-30-18s-24 6-30 18z" fill="url(#cabelo)" />
+  <path d="M150 57c-4 18-3 36 3 49l6-6c-4-14-5-28-2-40z" fill="url(#cabelo)" />
+  <path d="M210 57c4 18 3 36-3 49l-6-6c4-14 5-28 2-40z" fill="url(#cabelo)" />
+  <g fill="none" stroke="#8a6150" stroke-width="1.2" stroke-linecap="round" opacity="0.55">
+    <path d="M160 28c-6 8-9 18-8 27" />
+    <path d="M174 22c-7 7-11 14-12 22" />
+    <path d="M200 26c6 7 9 16 9 24" />
+  </g>
+
+  <!-- maiô neutro -->
+  <path d="M142 126c9-6 23-9 38-9s29 3 38 9l-5 27c-2 15-6 27-9 37h-48c-3-10-7-22-9-37z" fill="url(#maio)" stroke="#9b958a" stroke-width="1" />
+  <path d="M154 215h52l6 47c-10 6-21 9-32 9s-22-3-32-9z" fill="url(#maio)" stroke="#9b958a" stroke-width="1" />
+  <g fill="none" stroke="#fffdf9" stroke-width="1.4" opacity="0.7">
+    <path d="M149 128c8-5 20-7 31-7" />
+    <path d="M159 219h21" />
+  </g>
+</svg>
